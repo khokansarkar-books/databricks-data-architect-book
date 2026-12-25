@@ -1,0 +1,26 @@
+data-platform/
+├── databricks.yml                  # bundle configuration (root)
+├── resources/
+│   ├── jobs/
+│   │   └── ingest_orders_job.yml
+│   └── pipelines/
+│       └── orders_pipeline.yml
+├── src/
+│   ├── ingestion/
+│   │   ├── __init__.py
+│   │   └── orders_loader.py
+│   ├── transforms/
+│   │   ├── __init__.py
+│   │   └── silver_orders.py
+│   └── utils/
+│       └── schema_checks.py
+├── notebooks/
+│   ├── 01_bronze_ingest.py
+│   └── 02_silver_transform.py
+├── tests/
+│   ├── unit/
+│   │   └── test_silver_orders.py
+│   └── integration/
+│       └── test_pipeline_end_to_end.py
+├── conftest.py
+└── requirements-dev.txt

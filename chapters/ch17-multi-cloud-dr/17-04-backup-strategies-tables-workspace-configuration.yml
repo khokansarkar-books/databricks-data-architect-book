@@ -1,0 +1,21 @@
+# The Data Architect's Guide to Databricks | Chapter 17: Multi-Cloud, Multi-Workspace Architecture, and Disaster Recovery | Backup strategies for tables and workspace configuration | Listing 17.4
+
+# databricks.yml (excerpt): the job is defined once
+bundle:
+  name: sales-pipeline
+
+include:
+  - resources/*.yml              # holds nightly_orders_load
+
+targets:
+  prod:
+    mode: production
+    workspace:
+      host: https://prod-workspace.cloud.databricks.com
+
+  dr:
+    mode: production
+    workspace:
+      host: https://dr-workspace.cloud.databricks.com
+    presets:
+      trigger_pause_status: PAUSED   # deployed, but idle until failover

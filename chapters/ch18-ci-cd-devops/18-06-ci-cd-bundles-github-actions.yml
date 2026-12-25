@@ -1,0 +1,36 @@
+# The Data Architect's Guide to Databricks | Chapter 18: CI/CD and DevOps for the Data Platform | CI/CD with bundles and GitHub Actions or Azure DevOps | Listing 18.6
+
+bundle:
+  name: data-platform
+
+include:
+  - resources/*/*.yml
+
+variables:
+  catalog:
+    description: Unity Catalog catalog for this environment
+
+targets:
+  dev:
+    mode: development
+    default: true
+    workspace:
+      host: https://adb-dev-workspace.azuredatabricks.net
+    variables:
+      catalog: dev_catalog
+
+  staging:
+    mode: production
+    workspace:
+      host: https://adb-staging-workspace.azuredatabricks.net
+    variables:
+      catalog: staging_catalog
+
+  prod:
+    mode: production
+    workspace:
+      host: https://adb-prod-workspace.azuredatabricks.net
+    variables:
+      catalog: prod_catalog
+    run_as:
+      service_principal_name: svc-data-platform-prod

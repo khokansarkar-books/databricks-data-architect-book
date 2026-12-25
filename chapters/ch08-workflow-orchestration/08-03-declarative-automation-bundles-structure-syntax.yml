@@ -1,0 +1,42 @@
+# The Data Architect's Guide to Databricks | Chapter 8: Workflow Orchestration: Lakeflow Jobs and Declarative Automation Bundles | Declarative Automation Bundles structure and syntax | Listing 8.3
+
+bundle:
+  name: sales_analytics
+
+include:
+  - resources/*.yml
+
+variables:
+  catalog:
+    description: Unity Catalog catalog to use for this environment
+  warehouse_size:
+    description: SQL warehouse size for Gold refresh tasks
+    default: "Small"
+
+targets:
+  dev:
+    mode: development
+    default: true
+    workspace:
+      host: https://adb-xxxxxxxx.azuredatabricks.net
+    variables:
+      catalog: dev_sales
+
+  staging:
+    mode: production
+    workspace:
+      host: https://adb-xxxxxxxx.azuredatabricks.net
+    variables:
+      catalog: staging_sales
+    run_as:
+      service_principal_name: svc-sales-staging
+
+  prod:
+    mode: production
+    workspace:
+      host: https://adb-xxxxxxxx.azuredatabricks.net
+    variables:
+      catalog: prod_sales
+      warehouse_size: "Large"
+    run_as:
+      service_principal_name: svc-sales-prod

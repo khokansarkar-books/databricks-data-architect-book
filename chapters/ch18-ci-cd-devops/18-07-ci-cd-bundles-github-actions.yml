@@ -1,0 +1,30 @@
+# The Data Architect's Guide to Databricks | Chapter 18: CI/CD and DevOps for the Data Platform | CI/CD with bundles and GitHub Actions or Azure DevOps | Listing 18.7
+
+# resources/jobs/ingest_orders_job.yml
+resources:
+  jobs:
+    ingest_orders_job:
+      name: ingest_orders_job
+      parameters:
+        - name: target_catalog
+          default: ${var.catalog}
+      schedule:
+        quartz_cron_expression: "0 0 * * * ?"
+        timezone_id: "UTC"
+      job_clusters:
+        - job_cluster_key: etl
+          new_cluster:
+            spark_version: "17.3.x-scala2.13"
+            node_type_id: "Standard_D4ds_v5"
+            num_workers: 2
+      tasks:
+        - task_key: bronze_ingest
+          job_cluster_key: etl
+          notebook_task:
+            notebook_path: ../../notebooks/01_bronze_ingest.py
+        - task_key: silver_transform
+          job_cluster_key: etl
+          depends_on:
+            - task_key: bronze_ingest
+          notebook_task:
+            notebook_path: ../../notebooks/02_silver_transform.py

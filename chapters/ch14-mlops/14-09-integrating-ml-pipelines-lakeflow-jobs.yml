@@ -1,0 +1,39 @@
+# The Data Architect's Guide to Databricks | Chapter 14: MLOps on Databricks: MLflow, Feature Engineering, and Model Serving | Integrating ML pipelines with Lakeflow Jobs | Listing 14.9
+
+bundle:
+  name: churn-model-pipeline
+
+resources:
+  jobs:
+    churn_pipeline:
+      name: "churn-model-retrain-and-score"
+      schedule:
+        quartz_cron_expression: "0 0 3 * * ?"
+        timezone_id: "UTC"
+      tasks:
+        - task_key: refresh_features
+          notebook_task:
+            notebook_path: ./notebooks/refresh_features.py
+        - task_key: train_model
+          depends_on:
+            - task_key: refresh_features
+          notebook_task:
+            notebook_path: ./notebooks/train_model.py
+        - task_key: register_and_promote
+          depends_on:
+            - task_key: train_model
+          notebook_task:
+            notebook_path: ./notebooks/promote_model.py
+        - task_key: batch_score
+          depends_on:
+            - task_key: register_and_promote
+          notebook_task:
+            notebook_path: ./notebooks/batch_score.py
+
+targets:
+  dev:
+    workspace:
+      host: https://dev-workspace.cloud.databricks.com
+  prod:
+    workspace:
+      host: https://prod-workspace.cloud.databricks.com

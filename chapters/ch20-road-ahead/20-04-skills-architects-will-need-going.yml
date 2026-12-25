@@ -1,0 +1,22 @@
+# The Data Architect's Guide to Databricks | Chapter 20: The Road Ahead: Future Trends in Lakehouse Architecture | Skills architects will need going forward | Listing 20.4
+
+# databricks.yml
+bundle:
+  name: customer_360_pipeline
+
+resources:
+  pipelines:
+    customer_360:
+      name: customer_360
+      catalog: main
+      schema: gold
+      serverless: true
+      libraries:
+        - glob:
+            include: ./src/customer_360/**
+
+targets:
+  prod:
+    mode: production
+    workspace:
+      host: https://<workspace-url>

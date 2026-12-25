@@ -1,0 +1,7 @@
+{
+  "aws_attributes": {
+    "availability": "SPOT_WITH_FALLBACK",
+    "spot_bid_price_percent": 100,
+    "first_on_demand": 1
+  }
+}

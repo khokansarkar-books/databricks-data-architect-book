@@ -1,0 +1,23 @@
+# The Data Architect's Guide to Databricks | Chapter 2: Inside the Databricks Platform: Control Plane, Compute Plane, and Workspaces | Core services: from notebooks to agents | Listing 2.2
+
+# databricks.yml
+bundle:
+  name: orders-etl
+
+resources:
+  jobs:
+    daily_orders_pipeline:
+      name: daily-orders-pipeline
+      schedule:
+        quartz_cron_expression: "0 0 6 * * ?"
+        timezone_id: "UTC"
+      # No cluster block: both tasks run on serverless compute.
+      tasks:
+        - task_key: bronze_ingest
+          notebook_task:
+            notebook_path: ./notebooks/01_bronze_ingest.py
+        - task_key: silver_transform
+          depends_on:
+            - task_key: bronze_ingest
+          notebook_task:
+            notebook_path: ./notebooks/02_silver_transform.py

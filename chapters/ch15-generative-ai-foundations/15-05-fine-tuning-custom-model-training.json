@@ -1,0 +1,7 @@
+{
+  "messages": [
+    {"role": "system", "content": "Classify the support ticket and extract the account ID."},
+    {"role": "user", "content": "Ticket #4821: Customer acct-88213 reports billing was doubled in June."},
+    {"role": "assistant", "content": "{\"category\": \"billing\", \"account_id\": \"acct-88213\"}"}
+  ]
+}

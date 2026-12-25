@@ -1,0 +1,22 @@
+{
+  "spark_version": {
+    "type": "fixed",
+    "value": "17.3.x-scala2.13"
+  },
+  "node_type_id": {
+    "type": "allowlist",
+    "values": ["i4i.xlarge", "i4i.2xlarge", "i4i.4xlarge"]
+  },
+  "autoscale.max_workers": {
+    "type": "range",
+    "maxValue": 8
+  },
+  "custom_tags.cost_center": {
+    "type": "fixed",
+    "value": "data-engineering"
+  },
+  "aws_attributes.availability": {
+    "type": "fixed",
+    "value": "SPOT_WITH_FALLBACK"
+  }
+}

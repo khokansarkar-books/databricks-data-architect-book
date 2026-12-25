@@ -1,0 +1,12 @@
+s3://company-lake/sales_transactions/
+├── _delta_log/
+│   ├── 00000000000000000000.json
+│   ├── 00000000000000000001.json
+│   ├── 00000000000000000002.json
+│   ├── ...
+│   ├── 00000000000000000010.checkpoint.parquet
+│   ├── _last_checkpoint
+│   └── _commits/                      (optional, coordinated commits)
+├── part-00000-9a3f...c000.snappy.parquet
+├── part-00001-4b2e...c000.snappy.parquet
+└── ...

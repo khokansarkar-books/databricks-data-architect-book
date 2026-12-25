@@ -1,0 +1,13 @@
+# The Data Architect's Guide to Databricks | Chapter 4: Unity Catalog: Unified Governance, Security, and Discovery | System tables for auditing and governance reporting | Listing 4.19
+
+resources:
+  jobs:
+    governance_reporting_job:
+      name: governance-reporting-daily
+      schedule:
+        quartz_cron_expression: "0 0 6 * * ?"
+        timezone_id: "UTC"
+      tasks:
+        - task_key: refresh_audit_summary
+          notebook_task:
+            notebook_path: ./notebooks/refresh_audit_summary.py

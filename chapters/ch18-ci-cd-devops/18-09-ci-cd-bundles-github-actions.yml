@@ -1,0 +1,73 @@
+# The Data Architect's Guide to Databricks | Chapter 18: CI/CD and DevOps for the Data Platform | CI/CD with bundles and GitHub Actions or Azure DevOps | Listing 18.9
+
+# azure-pipelines.yml
+trigger:
+  branches:
+    include: [main]
+  tags:
+    include: ["v*"]
+
+pr:
+  branches:
+    include: [main]
+
+stages:
+  # - stage: Test  — identical in spirit to the GitHub Actions `test` job above:
+  #     checkout, install requirements-dev.txt, run `pytest tests/unit`
+
+  - stage: DeployStaging
+    dependsOn: Test
+    condition: and(succeeded(), or(eq(variables['Build.SourceBranch'], 'refs/heads/main'), startsWith(variables['Build.SourceBranch'], 'refs/tags/v')))
+    jobs:
+      - deployment: DeployStaging
+        pool:
+          vmImage: ubuntu-latest
+        environment: staging
+        variables:
+          - group: databricks-staging-secrets
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - checkout: self
+                - task: AzureCLI@2
+                  inputs:
+                    azureSubscription: "databricks-staging-sp"
+                    scriptType: bash
+                    scriptLocation: inlineScript
+                    inlineScript: |
+                      curl -fsSL https://raw.githubusercontent.com/databricks/setup-cli/main/install.sh | sh
+                      databricks bundle deploy --target staging
+                      databricks bundle run ingest_orders_job --target staging
+                  env:
+                    DATABRICKS_HOST: $(STAGING_HOST)
+                    DATABRICKS_CLIENT_ID: $(STAGING_SP_CLIENT_ID)
+                    DATABRICKS_CLIENT_SECRET: $(STAGING_SP_SECRET)
+
+  - stage: DeployProd
+    dependsOn: DeployStaging
+    condition: and(succeeded(), startsWith(variables['Build.SourceBranch'], 'refs/tags/v'))
+    jobs:
+      - deployment: DeployProd
+        pool:
+          vmImage: ubuntu-latest
+        environment: production
+        variables:
+          - group: databricks-prod-secrets
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - checkout: self
+                - task: AzureCLI@2
+                  inputs:
+                    azureSubscription: "databricks-prod-sp"    # <- only the auth target and
+                    scriptType: bash                            #    the secrets variable group
+                    scriptLocation: inlineScript                 #    differ from DeployStaging
+                    inlineScript: |
+                      curl -fsSL https://raw.githubusercontent.com/databricks/setup-cli/main/install.sh | sh
+                      databricks bundle deploy --target prod
+                  env:
+                    DATABRICKS_HOST: $(PROD_HOST)
+                    DATABRICKS_CLIENT_ID: $(PROD_SP_CLIENT_ID)
+                    DATABRICKS_CLIENT_SECRET: $(PROD_SP_SECRET)

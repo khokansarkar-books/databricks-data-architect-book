@@ -1,0 +1,46 @@
+# The Data Architect's Guide to Databricks | Chapter 19: Reference Architectures and Case Studies | Retail/e-commerce analytics reference architecture › Governance and orchestration | Listing 19.2
+
+bundle:
+  name: retail-sales-pipeline
+
+targets:
+  dev:
+    workspace:
+      host: https://dev-workspace.cloud.databricks.com
+  prod:
+    workspace:
+      host: https://prod-workspace.cloud.databricks.com
+    mode: production
+
+resources:
+  pipelines:
+    sales_medallion:
+      name: "sales-medallion-${bundle.target}"
+      catalog: "retail_${bundle.target}"
+      schema: "silver"
+      serverless: true
+      continuous: false
+      libraries:
+        - notebook:
+            path: ./pipelines/sales_bronze_to_silver.py
+
+  jobs:
+    sales_medallion_trigger:
+      name: "sales-medallion-trigger-${bundle.target}"
+      schedule:
+        quartz_cron_expression: "0 */15 * * * ?"
+        timezone_id: "America/New_York"
+      tasks:
+        - task_key: run_pipeline
+          pipeline_task:
+            pipeline_id: ${resources.pipelines.sales_medallion.id}
+
+    gold_aggregation:
+      name: "gold-sales-aggregation-${bundle.target}"
+      schedule:
+        quartz_cron_expression: "0 0 6 * * ?"
+        timezone_id: "America/New_York"
+      tasks:
+        - task_key: build_gold
+          notebook_task:
+            notebook_path: ./jobs/build_gold_sales.py

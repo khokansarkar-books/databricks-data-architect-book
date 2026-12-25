@@ -1,0 +1,9 @@
+# The Data Architect's Guide to Databricks | Chapter 8: Workflow Orchestration: Lakeflow Jobs and Declarative Automation Bundles | Parameters, job clusters, and retries | Listing 8.1
+
+parameters:
+  - name: run_date
+    default: "{{job.start_time.iso_date}}"
+  - name: environment
+    default: "prod"
+  - name: full_refresh
+    default: "false"

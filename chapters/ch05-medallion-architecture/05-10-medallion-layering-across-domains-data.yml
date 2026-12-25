@@ -1,0 +1,27 @@
+# The Data Architect's Guide to Databricks | Chapter 5: Medallion Architecture: Designing Bronze, Silver, and Gold | Medallion layering across domains vs. data mesh | Listing 5.10
+
+# databricks.yml: the orders domain's own bundle
+bundle:
+  name: orders-domain-pipelines
+
+resources:
+  pipelines:
+    orders_medallion:
+      name: "orders_bronze_silver_gold"
+      catalog: orders            # catalog for the pipeline's tables
+      schema: pipeline_default   # schema for tables with no schema in their name
+      serverless: true
+      libraries:
+        - glob:
+            include: ./src/transformations/**
+
+targets:
+  dev:
+    mode: development
+    default: true
+    workspace:
+      host: https://<dev-workspace-url>
+  prod:
+    mode: production
+    workspace:
+      host: https://<prod-workspace-url>

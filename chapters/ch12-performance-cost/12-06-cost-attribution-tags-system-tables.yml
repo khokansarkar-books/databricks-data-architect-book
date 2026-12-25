@@ -1,0 +1,8 @@
+# The Data Architect's Guide to Databricks | Chapter 12: Performance Tuning and Cost Optimization | Cost attribution with tags and system tables | Listing 12.6
+
+# Cluster tags in a job cluster definition
+custom_tags:
+  team: "customer-analytics"
+  cost_center: "CC-4471"
+  environment: "prod"
+  project: "churn-model-pipeline"

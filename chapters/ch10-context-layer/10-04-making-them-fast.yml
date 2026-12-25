@@ -1,0 +1,15 @@
+# The Data Architect's Guide to Databricks | Chapter 10: The Context Layer: Metric Views and Unity Ontology | Designing metric views that last › Making them fast | Listing 10.4
+
+# Added to the metric view definition, at the top level
+materialization:
+  schedule: every 6 hours
+  mode: relaxed
+  materialized_views:
+    - name: by_region_and_day
+      type: aggregated
+      fields:
+        - customer_region
+        - order_date
+      measures:
+        - total_revenue
+        - order_count

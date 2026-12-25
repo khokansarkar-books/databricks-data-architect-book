@@ -1,0 +1,11 @@
+my_project/
+├── databricks.yml              # root bundle configuration
+├── resources/
+│   ├── ingestion_job.yml       # job resource definitions
+│   └── sales_pipeline.yml      # DLT/Lakeflow pipeline resource
+├── src/
+│   ├── ingest_bronze.py
+│   ├── clean_silver.py
+│   └── build_gold.sql
+└── tests/
+    └── test_transformations.py

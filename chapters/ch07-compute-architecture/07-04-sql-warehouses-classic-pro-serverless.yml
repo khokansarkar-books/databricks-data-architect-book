@@ -1,0 +1,21 @@
+# The Data Architect's Guide to Databricks | Chapter 7: Compute Architecture: Clusters, Photon, SQL Warehouses, and Serverless | SQL warehouses: classic, pro, and serverless | Listing 7.4
+
+# databricks.yml (excerpt)
+resources:
+  jobs:
+    daily_orders_pipeline:
+      name: daily_orders_pipeline
+      tasks:
+        - task_key: ingest_orders
+          notebook_task:
+            notebook_path: ../src/ingest_orders.py
+          # No new_cluster or existing_cluster_id block:
+          # this task runs on serverless compute.
+        - task_key: transform_orders
+          depends_on:
+            - task_key: ingest_orders
+          notebook_task:
+            notebook_path: ../src/transform_orders.py
+      schedule:
+        quartz_cron_expression: "0 0 6 * * ?"
+        timezone_id: "UTC"

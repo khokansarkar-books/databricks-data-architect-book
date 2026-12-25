@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://www.amazon.com/s?k=The+Data+Architect%27s+Guide+to+Databricks+Khokan+Sarkar"><img src="docs/images/cover.jpg" alt="The Data Architect's Guide to Databricks, January 2027 edition, by Khokan Sarkar" width="260"></a>
+  <a href="https://www.amazon.com/dp/B0HCPJPNCR"><img src="docs/images/cover.jpg" alt="The Data Architect's Guide to Databricks, January 2027 edition, by Khokan Sarkar" width="260"></a>
 </p>
 
 <h1 align="center">The Data Architect's Guide to Databricks</h1>
@@ -9,7 +9,9 @@ Companion code for the book by <b>Khokan Sarkar</b> · January 2027 edition<br>
 <i>The Databricks Data and AI Engineering Series</i></p>
 
 <p align="center">
-  <a href="https://www.amazon.com/s?k=The+Data+Architect%27s+Guide+to+Databricks+Khokan+Sarkar"><b>Kindle, paperback and hardcover on Amazon</b></a>
+  <a href="https://www.amazon.com/dp/B0HCPJPNCR"><b>Kindle edition on Amazon</b></a> &nbsp;·&nbsp;
+  <a href="https://www.amazon.com/dp/B0HCPGBRZJ"><b>Paperback on Amazon</b></a> &nbsp;·&nbsp;
+  <a href="https://www.amazon.com/dp/B0HPWMJ49X"><b>Hardcover on Amazon</b></a>
 </p>
 
 ---
@@ -47,7 +49,7 @@ The 143 code listings from the book, in SQL, Python, YAML, Terraform and shell, 
   <br><sub>Figure 19.5: a customer service agent that can act, with every step governed</sub>
 </p>
 
-The book explains the decision behind each listing, the options it rejects and the default to start from, with 34 diagrams, six reference architectures and appendices of default decisions and feature stages to check. **[Find it on Amazon](https://www.amazon.com/s?k=The+Data+Architect%27s+Guide+to+Databricks+Khokan+Sarkar)** in Kindle, paperback and hardcover editions.
+The book explains the decision behind each listing, the options it rejects and the default to start from, with 34 diagrams, six reference architectures and appendices of default decisions and feature stages to check. **[Get the Kindle edition](https://www.amazon.com/dp/B0HCPJPNCR)**, **[the paperback](https://www.amazon.com/dp/B0HCPGBRZJ)** or **[the hardcover](https://www.amazon.com/dp/B0HPWMJ49X)**.
 
 ## What is here
 

@@ -73,6 +73,12 @@ This book is about design decisions, so there is no single project to deploy. Ea
 
 Databricks changes quickly. If a listing does not work, open an issue with the chapter, the section heading, the error message and your cloud (AWS, Azure or Google Cloud).
 
+## Enjoying the book?
+
+If this book or its code helped you, please consider leaving a short, honest review on Amazon. Reviews help other engineers find the book and help keep the series up to date.
+
+**[Write a review on Amazon](https://www.amazon.com/review/create-review?asin=B0HCPJPNCR)** · ⭐ Star this repository on GitHub
+
 ## Also in The Databricks Data and AI Engineering Series
 
 - *Databricks for Data Engineers* ([companion code](https://github.com/khokansarkar-books/databricks-data-engineering-book))

@@ -24,7 +24,7 @@ The January 2027 edition adds two chapters: **the context layer**, with metric v
 
 <p align="center">
   <img src="docs/images/lakehouse-four-layers.png" alt="The 2027 lakehouse as four layers inside Unity Catalog" width="820">
-  <br><sub>Figure 1.1 from the book: the 2027 lakehouse as four layers inside Unity Catalog</sub>
+  <br><sub>Figure 1.2 from the book: the 2027 lakehouse as four layers inside Unity Catalog</sub>
 </p>
 
 ### What you will find here
